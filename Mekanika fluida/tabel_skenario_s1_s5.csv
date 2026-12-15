@@ -1,0 +1,6 @@
+Skenario,Q_lps,beta,d_mm,v1_ms,v2_ms,dP_venturi_kPa,status_venturi,dP_orifice_kPa,status_orifice,loss_venturi_kPa,loss_orifice_kPa
+S1,3.5,0.50,26.25,1.62,6.47,20.12,AMAN,52.46,OVER,2.41,39.35
+S2,1.5,0.50,26.25,0.69,2.77,3.70,AMAN,9.64,AMAN,0.44,7.23
+S3,5.0,0.50,26.25,2.31,9.24,41.06,OVER,107.07,OVER,4.93,80.30
+S4,3.5,0.40,21.00,1.62,10.11,51.06,OVER,133.12,OVER,6.13,111.82
+S5,3.5,0.65,34.12,1.62,3.83,6.17,AMAN,16.10,AMAN,0.74,9.30

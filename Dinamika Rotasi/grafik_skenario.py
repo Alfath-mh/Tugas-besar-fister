@@ -19,7 +19,7 @@ class AplikasiGrafikSkenario:
         self.gp_path = os.path.join(self.base_dir, "plot_waktu_tempuh.gp")
         self.png_path = os.path.join(self.base_dir, "grafik_waktu_tempuh.png")
 
-        self.mode_tampilan = "preview"  # "preview" atau "gnuplot"
+        self.mode_tampilan = "preview"
         self.img_gnuplot = None
         self.hasil_data = []
 
@@ -45,11 +45,11 @@ class AplikasiGrafikSkenario:
             bg="#1e3a8a",
         ).pack(anchor="w")
 
-        # Kontainer Utama
+       
         main_frame = tk.Frame(self.root, bg="#0f172a", padx=15, pady=15)
         main_frame.pack(fill="both", expand=True)
 
-        # Panel Kiri (Input Parameter & Hasil Numerik)
+    
         left_panel = tk.Frame(main_frame, bg="#1e293b", width=380, padx=15, pady=15)
         left_panel.pack(side="left", fill="y", padx=(0, 15))
         left_panel.pack_propagate(False)
@@ -62,7 +62,7 @@ class AplikasiGrafikSkenario:
             bg="#1e293b",
         ).pack(anchor="w", pady=(0, 10))
 
-        # Parameter Global L
+        
         frame_L = tk.Frame(left_panel, bg="#1e293b")
         frame_L.pack(fill="x", pady=(0, 10))
         tk.Label(
@@ -89,7 +89,7 @@ class AplikasiGrafikSkenario:
                 tbl_header, text=teks, width=lebar, font=("Segoe UI", 8, "bold"), fg="white", bg="#334155"
             ).pack(side="left", padx=2)
 
-        # Baris Input S1 - S5
+      
         self.entries_skenario = []
         for idx in range(5):
             row_frame = tk.Frame(left_panel, bg="#1e293b", pady=3)
@@ -120,7 +120,7 @@ class AplikasiGrafikSkenario:
 
             self.entries_skenario.append((f"S{idx+1}", var_th, var_m, var_mu))
 
-        # Tombol Aksi
+
         tk.Button(
             left_panel,
             text="1. Hitung & Update Preview Grafik",
@@ -163,7 +163,7 @@ class AplikasiGrafikSkenario:
             command=self.reset_default,
         ).pack(fill="x", pady=(0, 12))
 
-        # Kotak Output Numerik (Ringkasan Tabel IV)
+        
         tk.Label(
             left_panel,
             text="Hasil Waktu Tempuh T (detik):",
@@ -184,7 +184,7 @@ class AplikasiGrafikSkenario:
         )
         self.txt_output.pack(fill="both", expand=True)
 
-        # Panel Kanan (Kanvas Preview & Output Gnuplot)
+     
         right_panel = tk.Frame(main_frame, bg="#1e293b", padx=15, pady=15)
         right_panel.pack(side="right", fill="both", expand=True)
 
@@ -271,7 +271,6 @@ class AplikasiGrafikSkenario:
 
         self.hasil_data = hasil
 
-        # Tampilkan ke kotak teks kiri bawah
         self.txt_output.delete("1.0", tk.END)
         self.txt_output.insert(tk.END, f"{'Sken':<5} | {'Bola':>6} | {'Sil.Pjl':>7} | {'Sil.Brg':>7}\n")
         self.txt_output.insert(tk.END, "-" * 35 + "\n")
@@ -289,14 +288,13 @@ class AplikasiGrafikSkenario:
         if not self.hitung_semua():
             return
 
-        # 1. Simpan CSV
+     
         with open(self.csv_path, mode="w", newline="", encoding="utf-8") as f:
             writer = csv.writer(f)
             writer.writerow(["Skenario", "Bola_pejal", "Silinder_pejal", "Silinder_berongga"])
             for row in self.hasil_data:
                 writer.writerow(row)
 
-        # 2. Buat skrip Gnuplot
         max_t = max(max(r[1], r[2], r[3]) for r in self.hasil_data)
         y_atas = math.ceil(max_t + 0.5)
 
@@ -371,7 +369,7 @@ plot 'hasil_lima_skenario.csv' every ::1 using 2:xtic(1) title 'Bola pejal' lc r
         if not self.hasil_data:
             return
 
-        # Gambar diagram batang real-time di kanvas GUI
+      
         pad_l, pad_r, pad_t, pad_b = 70, 40, 65, 55
         plot_w = w - pad_l - pad_r
         plot_h = h - pad_t - pad_b
@@ -379,7 +377,7 @@ plot 'hasil_lima_skenario.csv' every ::1 using 2:xtic(1) title 'Bola pejal' lc r
         max_t = max(max(r[1], r[2], r[3]) for r in self.hasil_data)
         y_max = max(3.6, math.ceil(max_t + 0.4))
 
-        # Legenda atas
+   
         legenda = [
             ("Bola pejal", "#5b6be1"),
             ("Silinder pejal", "#f05a5a"),
@@ -391,7 +389,7 @@ plot 'hasil_lima_skenario.csv' every ::1 using 2:xtic(1) title 'Bola pejal' lc r
             self.canvas.create_text(lx + 24, 29, text=teks, fill="#e2e8f0", anchor="w", font=("Segoe UI", 9, "bold"))
             lx += 145
 
-        # Garis grid horizontal & sumbu Y
+
         steps = 4
         for i in range(steps + 1):
             val = (y_max / steps) * i
@@ -403,7 +401,7 @@ plot 'hasil_lima_skenario.csv' every ::1 using 2:xtic(1) title 'Bola pejal' lc r
         self.canvas.create_line(pad_l, pad_t + plot_h, pad_l + plot_w, pad_t + plot_h, fill="#64748b", width=2)
         self.canvas.create_text(22, pad_t + plot_h // 2, text="Waktu tempuh (s)", fill="#cbd5e1", angle=90, font=("Segoe UI", 9, "bold"))
 
-        # Gambar batang berkelompok S1 - S5
+
         n_grup = len(self.hasil_data)
         grup_w = plot_w / n_grup
         bar_w = min(38, grup_w * 0.22)

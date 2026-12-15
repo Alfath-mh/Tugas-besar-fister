@@ -21,7 +21,7 @@ class SimulasiPipaInteraktif:
         self.sudut_pusaran = 0.0
         self.halaman_aktif = "SIMULASI"
 
-        # Parameter tetap studi kasus (Pipa PVC AW 2 inci, air bersih 30°C)
+     
         self.D_mm = 52.5
         self.rho = 995.7
         self.mu = 0.000798
@@ -31,7 +31,6 @@ class SimulasiPipaInteraktif:
         self.var_batas = tk.DoubleVar(value=25.0)
         self.skenario_aktif = "S1"
 
-        # Daftar 6 grafik Gnuplot (menyamai 6 figure MATLAB)
         self.daftar_grafik = [
             ("Grafik 1: Beda Tekanan (ΔP vs Q)", "grafik_1_dp_vs_q.png"),
             ("Grafik 2: Pengaruh Diameter (β)", "grafik_2_pengaruh_beta.png"),
@@ -43,7 +42,7 @@ class SimulasiPipaInteraktif:
         self.grafik_terpilih = 0
         self.cache_foto = []
 
-        # Partikel aliran air
+     
         self.partikel_venturi = self._buat_partikel(105)
         self.partikel_orifice = self._buat_partikel(125)
 
@@ -68,7 +67,7 @@ class SimulasiPipaInteraktif:
         return daftar
 
     def _bangun_ui(self):
-        # ================= TOP NAVBAR (TEMA PUTIH CERAH) =================
+       
         navbar = tk.Frame(self.root, bg="#ffffff", height=62, padx=20)
         navbar.pack(fill="x")
         navbar.pack_propagate(False)
@@ -90,7 +89,7 @@ class SimulasiPipaInteraktif:
             bg="#ffffff",
         ).pack(anchor="w")
 
-        # Menu Tombol Navigasi Halaman di Kanan Navbar
+ 
         menu_box = tk.Frame(navbar, bg="#f1f5f9", padx=4, pady=4)
         menu_box.pack(side="right", pady=12)
 
@@ -128,7 +127,6 @@ class SimulasiPipaInteraktif:
 
         tk.Frame(self.root, bg="#cbd5e1", height=1).pack(fill="x")
 
-        # ================= CONTAINER HALAMAN =================
         self.container = tk.Frame(self.root, bg="#f1f5f9")
         self.container.pack(fill="both", expand=True)
 
@@ -158,15 +156,12 @@ class SimulasiPipaInteraktif:
             else:
                 self._tampilkan_gambar_gnuplot(self.grafik_terpilih)
 
-    # =========================================================================
-    # HALAMAN 1: SIMULASI INTERAKTIF ALIRAN PIPA (TEMA PUTIH)
-    # =========================================================================
     def _bangun_halaman_simulasi(self, parent):
         left = tk.Frame(parent, bg="#f1f5f9", width=395)
         left.pack(side="left", fill="y", padx=(0, 14))
         left.pack_propagate(False)
 
-        # Kartu 1: Kontrol Slider
+      
         c1 = self._buat_kartu(left, "1. ATUR KONDISI AIR & UKURAN LUBANG")
         self.lbl_val_Q = self._buat_slider(
             c1, "Seberapa Deras Air Mengalir (Q)", self.var_Q, 0.5, 6.0, 0.1, "L/s", "#0284c7"
@@ -178,7 +173,7 @@ class SimulasiPipaInteraktif:
             c1, "Batas Maksimal Sensor Tekanan", self.var_batas, 10.0, 50.0, 1.0, "kPa", "#059669"
         )
 
-        # Kartu 2: Preset 5 Skenario
+
         c2 = self._buat_kartu(left, "2. UJI CEPAT 5 SKENARIO PAPER (S1–S5)")
         grid_p = tk.Frame(c2, bg="#ffffff")
         grid_p.pack(fill="x")
@@ -210,10 +205,10 @@ class SimulasiPipaInteraktif:
         for c in range(3):
             grid_p.columnconfigure(c, weight=1)
 
-        # Kartu 3: Hasil Pembacaan Sensor & Beban Pompa
+
         c3 = self._buat_kartu(left, "3. HASIL BACAAN SENSOR & BEBAN POMPA", expand=True)
 
-        # Blok Venturi
+
         box_v = tk.Frame(c3, bg="#f8fafc", highlightbackground="#93c5fd", highlightthickness=1, padx=10, pady=8)
         box_v.pack(fill="x", pady=(0, 8))
 
@@ -230,7 +225,7 @@ class SimulasiPipaInteraktif:
         self.lbl_loss_v = tk.Label(box_v, text="Tenaga dorong terbuang: 2.41 kPa (Irit Pompa)", font=("Segoe UI", 8), fg="#475569", bg="#f8fafc")
         self.lbl_loss_v.pack(anchor="w")
 
-        # Blok Orifice
+ 
         box_o = tk.Frame(c3, bg="#f8fafc", highlightbackground="#fda4af", highlightthickness=1, padx=10, pady=8)
         box_o.pack(fill="x", pady=(0, 8))
 
@@ -258,7 +253,6 @@ class SimulasiPipaInteraktif:
         )
         self.lbl_ringkasan.pack(anchor="w", pady=(2, 0))
 
-        # Tombol Kontrol Bawah
         act = tk.Frame(left, bg="#f1f5f9")
         act.pack(fill="x", pady=(2, 0))
 
@@ -292,18 +286,16 @@ class SimulasiPipaInteraktif:
             command=self._aksi_cetak_dan_buka_gnuplot,
         ).pack(side="right", fill="x", expand=True)
 
-        # Kanvas Kanan (Putih Bersih)
+
         right = tk.Frame(parent, bg="#ffffff", highlightbackground="#cbd5e1", highlightthickness=1, padx=8, pady=8)
         right.pack(side="right", fill="both", expand=True)
 
         self.canvas = tk.Canvas(right, bg="#ffffff", highlightthickness=0)
         self.canvas.pack(fill="both", expand=True)
 
-    # =========================================================================
-    # HALAMAN 2: PENAMPIL 6 GRAFIK GNUPLOT (MENYAMAI 6 FIGURE MATLAB)
-    # =========================================================================
+  
     def _bangun_halaman_gnuplot(self, parent):
-        # Toolbar Atas Halaman Gnuplot
+     
         toolbar = tk.Frame(parent, bg="#ffffff", highlightbackground="#cbd5e1", highlightthickness=1, padx=12, pady=10)
         toolbar.pack(fill="x", pady=(0, 10))
 
@@ -329,7 +321,7 @@ class SimulasiPipaInteraktif:
             b.pack(side="left", padx=(0, 5))
             self.btn_pilihan_grafik.append(b)
 
-        # Tombol Lihat Semua Grid 2x3 & Tombol Refresh Data
+        
         btn_grid = tk.Button(
             btn_row,
             text="Semua 6 Grafik (Grid)",
@@ -368,7 +360,7 @@ class SimulasiPipaInteraktif:
         )
         self.lbl_status_gp.pack(anchor="w", pady=(6, 0))
 
-        # Area Tampilan Gambar Gnuplot (Putih Bersih)
+
         self.panel_gambar_gp = tk.Frame(parent, bg="#ffffff", highlightbackground="#cbd5e1", highlightthickness=1)
         self.panel_gambar_gp.pack(fill="both", expand=True)
 
@@ -382,7 +374,7 @@ class SimulasiPipaInteraktif:
 
         batas = self.var_batas.get()
 
-        # 1. Hitung & simpan CSV (coba MATLAB dulu; jika tidak ada di PATH, hitung presisi identik via Python)
+  
         matlab_path = shutil.which("matlab")
         if not matlab_path:
             kandidat = sorted(glob.glob(r"C:\Program Files\MATLAB\R*\bin\matlab.exe"), reverse=True)
@@ -401,7 +393,7 @@ class SimulasiPipaInteraktif:
         if not sukses_matlab:
             self._tulis_csv_identik(batas)
 
-        # 2. Tulis skrip Gnuplot untuk 6 grafik sekaligus (menyatu dengan gaya 6 figure MATLAB)
+       
         gp_code = f"""set datafile separator ","
 set terminal pngcairo size 960,540 enhanced font 'Times New Roman,12'
 set grid lw 1 lc rgb '#cbd5e1'
@@ -631,9 +623,7 @@ plot 'hasil_flowmeter.csv' every ::1 using 1:3 with lines lw 2.5 lc rgb '#ea580c
                 btn_img.pack(expand=True)
                 tk.Label(cell, text=f"{judul} (Klik untuk perbesar)", font=("Segoe UI", 8, "bold"), fg="#334155", bg="#f8fafc").pack()
 
-    # =========================================================================
-    # HELPER KARTU, SLIDER, FISIKA & ANIMASI KANVAS PUTIH
-    # =========================================================================
+
     def _buat_kartu(self, parent, judul, expand=False):
         box = tk.Frame(parent, bg="#ffffff", highlightbackground="#cbd5e1", highlightthickness=1, padx=12, pady=10)
         box.pack(fill="both" if expand else "x", expand=expand, pady=(0, 9))
@@ -756,7 +746,7 @@ plot 'hasil_flowmeter.csv' every ::1 using 1:3 with lines lw 2.5 lc rgb '#ea580c
             else:
                 btn.config(bg="#f1f5f9", fg="#1e293b")
 
-        # Update Venturi
+
         self.lbl_dp_v.config(text=f"Tekanan Sensor: {h['dp_v']:.2f} kPa")
         if h["over_v"]:
             self.lbl_st_v.config(text="MENTOK (OVER-RANGE)", fg="#991b1b", bg="#fee2e2")
@@ -765,7 +755,7 @@ plot 'hasil_flowmeter.csv' every ::1 using 1:3 with lines lw 2.5 lc rgb '#ea580c
         self.lbl_loss_v.config(text=f"Tenaga dorong terbuang: {h['loss_v']:.2f} kPa (Irit Pompa)")
         self._gambar_bar_meter(self.bar_v, h["dp_v"], h["batas"], "#0284c7")
 
-        # Update Orifice
+
         self.lbl_dp_o.config(text=f"Tekanan Sensor: {h['dp_o']:.2f} kPa")
         if h["over_o"]:
             self.lbl_st_o.config(text="MENTOK (OVER-RANGE)", fg="#991b1b", bg="#fee2e2")
